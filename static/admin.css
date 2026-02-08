@@ -1,0 +1,8 @@
+body{background:#081224;color:#fff;margin:0;font-family:Inter,Arial;}
+.topbar{display:flex;justify-content:space-between;padding:18px 28px;background:#06203a;align-items:center;}
+.container{padding:20px;max-width:1100px;margin:20px auto;}
+.card{background:#0b2740;padding:16px;border-radius:10px;margin-bottom:16px;}
+.card-head{display:flex;justify-content:space-between;align-items:center;}
+.mono{font-family:monospace;background:#02131f;padding:8px;border-radius:6px;color:#8be9fd;}
+.badge{padding:6px 8px;border-radius:6px;background:#2e7d32;color:#fff;}
+.enc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}

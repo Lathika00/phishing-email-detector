@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body{background:#0b1f3a;color:#ffffff !important;font-family:Arial}
+    h2, h4, p, small, strong, a, .card, .desc-email, .desc-url {
+      color:#ffffff !important;
+    }
+    .card{background:#0f2b4a;border-radius:14px;padding:26px;border:none}
+    
+    .btn-email{background:#ff7b00;color:#fff;border-radius:10px;font-weight:700}
+    .btn-email:hover{background:#ff8f24;color:#fff}
+
+    .btn-url{background:#00c3ff;color:#071a2a;border-radius:10px;font-weight:700}
+    .btn-url:hover{background:#24d7ff;color:#00111a}
+
+    .btn-admin{background:#00ff99;color:#041f13;border-radius:10px;font-weight:700}
+    .btn-admin:hover{background:#1affb3;color:#042b1f}
+
+    .logout{background:#ff4d6d;color:#fff;border-radius:10px}
+    .logout:hover{background:#ff6b86;color:#fff}
+  </style>
+</head>
+
+<body>
+  <div class="container text-center mt-5">
+    <h2 class="mb-1">👋 Welcome, {{ username }}</h2>
+    <small>Select a tool</small>
+
+    <div class="row justify-content-center g-3 mt-4">
+      
+      <div class="col-md-4">
+        <div class="card h-100">
+          <h4>Email Analyzer</h4>
+          <p class="desc-email">Check whether an email is phishing or legitimate.</p>
+          <a href="{{ url_for('email_page') }}" class="btn btn-email w-100">Analyze Email 📧</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <h4>URL Analyzer</h4>
+          <p class="desc-url">Check whether a website link is phishing or safe.</p>
+          <a href="{{ url_for('url_page') }}" class="btn btn-url w-100">Analyze URL 🔗</a>
+        </div>
+      </div>
+
+      {% if is_admin %}
+      <div class="col-md-4">
+        <div class="card h-100">
+          <h4>Admin Panel</h4>
+          <p>View stored results, decrypted text & keys (admin only).</p>
+          <a href="{{ url_for('admin_panel') }}" class="btn btn-admin w-100">Admin Panel 🛡️</a>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <div class="mt-4">
+      <a href="{{ url_for('logout') }}" class="btn logout">Logout 🚪</a>
+    </div>
+  </div>
+</body>
+</html>

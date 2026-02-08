@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User History</title>
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0D47A1, #1976D2, #42A5F5);
+    color: #fff;
+    padding: 20px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+}
+h2 { text-align:center; margin-bottom: 25px; }
+.result-box {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+}
+.result-label { font-weight: bold; margin-bottom: 10px; display:block; }
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+.badge.Safe { background: #4caf50; color:white; }
+.badge.Suspicious { background: #ffb300; color:white; }
+.badge.Phishing { background: #f44336; color:white; }
+.badge.Not\ provided { background: #888; color:white; }
+
+.not-provided { font-style: italic; color:#eee; }
+ul { padding-left: 20px; margin-top:5px; }
+mark { background: yellow; color: black; padding:0; }
+
+a { color:#FFD54F; text-decoration: none; font-weight:bold; }
+a:hover { text-decoration: underline; }
+
+.logout-link { float:right; text-decoration:none; color: #fff; font-size: 0.9em; }
+.logout-link:hover { text-decoration: underline; }
+
+.footer { font-size: 0.85em; color: #eee; margin-top: 25px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>📑 Email & URL Analysis History</h2>
+    <div>Welcome, {{ session.get("user_email") }}
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+    </div>
+
+    {% if history %}
+        {% for item in history %}
+        <div class="result-box">
+            <div class="result-label">Email Result: 
+                <span class="badge {{ item.email_result.label }}">{{ item.email_result.label }} — {{ item.email_result.score }}%</span>
+            </div>
+            {% if item.email_result.label == "Not provided" %}
+                <div class="not-provided">{{ item.email_result.reasons[0] }}</div>
+            {% else %}
+                <div>Reasons:</div>
+                <ul>
+                    {% for r in item.email_result.reasons %}
+                    <li>{{ r }}</li>
+                    {% endfor %}
+                </ul>
+                <div>Highlighted Text:</div>
+                <div>{{ item.email_result.highlighted_text|safe }}</div>
+            {% endif %}
+
+            <div class="result-label" style="margin-top:15px;">URL Result: 
+                <span class="badge {{ item.url_result.label }}">{{ item.url_result.label }} — {{ item.url_result.score }}%</span>
+            </div>
+            {% if item.url_result.label == "Not provided" %}
+                <div class="not-provided">{{ item.url_result.reasons[0] }}</div>
+            {% else %}
+                <div>Reasons:</div>
+                <ul>
+                    {% for r in item.url_result.reasons %}
+                    <li>{{ r }}</li>
+                    {% endfor %}
+                </ul>
+                <div>Host: {{ item.url_result.host }}</div>
+                <div>Full URL: <a href="{{ item.url_result.url }}" target="_blank">{{ item.url_result.url }}</a></div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No history found.</p>
+    {% endif %}
+
+    <div class="footer">
+        All results are stored in Firebase Firestore. Safe fallback to local storage if needed.
+    </div>
+    <a href="{{ url_for('analyzer') }}" style="color:#FFD54F; display:inline-block; margin-top:15px;">⬅ Back to Analyzer</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Admin Keys</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>body{background:#021124;color:#fff}.container{padding:28px}pre{background:#00121a;padding:12px;border-radius:8px}</style>
+</head>
+<body>
+  <div class="container">
+    <a href="{{ url_for('admin_panel') }}">⬅ Back to Admin</a>
+    <h3 class="mt-2">Public Key & Fingerprint</h3>
+    <p><strong>Fingerprint:</strong> {{ fingerprint }}</p>
+    <h5>Public Key (PEM)</h5>
+    <pre>{{ public_key_pem }}</pre>
+
+    {% if private_exists %}
+      <div class="mt-3">
+        <a href="{{ url_for('admin_download_private') }}" class="btn btn-danger">⬇ Download Private Key (admin only)</a>
+        <small class="d-block mt-2 text-warning">Only download the private key on a secure machine. Keep it secret.</small>
+      </div>
+    {% else %}
+      <div class="mt-3 text-muted">Private key not found on server.</div>
+    {% endif %}
+  </div>
+</body>
+</html>

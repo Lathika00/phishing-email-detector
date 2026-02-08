@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Analyzer</title></head>
+<body>
+  <h2>Email & URL Analyzer</h2>
+  <form method="post" action="/analyze">
+    <label>Email text:</label><br>
+    <textarea name="emailText" rows="6" cols="80"></textarea><br>
+    <label>URL:</label><br>
+    <input type="text" name="urlText" style="width:80%"><br><br>
+    <button type="submit">Analyze</button>
+  </form>
+
+  {% if result %}
+    <h3>Results</h3>
+    <pre>{{ result }}</pre>
+  {% endif %}
+
+  <p><a href="/signup">Sign Up</a> | <a href="/login">Login</a></p>
+</body>
+</html>

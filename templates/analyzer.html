@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Analyzer • Phishing Detector</title>
+
+<!-- Neon Pink + Purple theme, animated background & glass card -->
+<style>
+  :root{
+    --bg1:#2b0036; /* deep purple */
+    --bg2:#3b0060; /* mid purple */
+    --neon:#ff2fa6; /* neon pink */
+    --accent:#9b6bff; /* lilac */
+    --glass: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.04);
+    --safe-glow: #2ecc71;
+    --phish-glow: #ff3b3b;
+    --trans: 300ms ease;
+  }
+  /* page bg animation */
+  html,body{height:100%;margin:0;font-family:Inter, 'Poppins', system-ui, Arial;}
+  body{
+    background: linear-gradient(120deg,var(--bg1),var(--bg2));
+    background-size: 400% 400%;
+    animation: bgShift 10s infinite alternate;
+    -webkit-font-smoothing:antialiased;
+    color: #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  @keyframes bgShift{
+    0%{background-position:0% 55%}
+    50%{background-position:100% 45%}
+    100%{background-position:0% 55%}
+  }
+
+  /* container */
+  .wrap{
+    width:100%;
+    max-width:1100px;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:start;
+  }
+
+  /* left - analyzer card */
+  .card{
+    background: linear-gradient(180deg,var(--glass), rgba(255,255,255,0.03));
+    border-radius:16px;
+    padding:22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px) saturate(120%);
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .brand {
+    display:flex; gap:12px; align-items:center; margin-bottom:12px;
+  }
+  .logo {
+    width:56px; height:56px; border-radius:12px;
+    background: linear-gradient(135deg,var(--neon),var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 6px 20px rgba(155,107,255,0.18);
+    font-weight:700; font-size:20px; color:#111;
+  }
+  .brand h1{ margin:0; font-size:20px; letter-spacing:0.3px;}
+  .brand p{ margin:0; opacity:0.85; font-size:13px;}
+
+  .inputs { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+
+  textarea, input[type="text"]{
+    width:100%;
+    background: transparent;
+    border-radius:10px;
+    padding:14px;
+    color: #fff;
+    font-size:14px;
+    border: 1px solid rgba(255,255,255,0.06);
+    outline:none;
+    transition: all var(--trans);
+    resize:vertical;
+    min-height:120px;
+  }
+  input[type="text"]{ min-height:44px; }
+
+  textarea:focus, input[type="text"]:focus{
+    border: 1px solid rgba(255,47,166,0.9);
+    box-shadow: 0 6px 22px rgba(255,47,166,0.08);
+  }
+
+  .row { display:flex; gap:12px; align-items:center; }
+  .muted { font-size:13px; opacity:0.85; }
+
+  /* buttons */
+  .actions { display:flex; gap:12px; margin-top:6px; }
+  .btn {
+    padding:12px 18px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    letter-spacing:0.2px;
+    transition: all var(--trans);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    color:#111;
+    background: linear-gradient(90deg,var(--neon),var(--accent));
+  }
+  .btn.secondary{
+    background: linear-gradient(90deg,#ffffff10, #ffffff06);
+    color:#fff;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .btn:active{ transform: translateY(1px) scale(0.997); }
+
+  /* loading ripple */
+  .loader {
+    display:inline-block;
+    width:18px;height:18px;border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    animation: pulse 1s infinite;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+  @keyframes pulse { 0%{transform:scale(.8);opacity:.7}50%{transform:scale(1.2);opacity:1}100%{transform:scale(.8);opacity:.7} }
+
+  /* right - result card */
+  .panel {
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .result-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:18px;
+    min-height:140px;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .result-label { display:flex; align-items:center; gap:12px; justify-content:space-between; }
+  .badge {
+    padding:8px 12px; border-radius:20px; font-weight:700; color:#111;
+    background:linear-gradient(90deg,var(--neon),var(--accent)); box-shadow:0 8px 30px rgba(155,107,255,0.12);
+  }
+  .badge.safe { background: linear-gradient(90deg, #b6ffce, #2ecc71); color:#07210b; box-shadow:0 8px 24px rgba(46,204,113,0.12);}
+  .badge.suspicious { background: linear-gradient(90deg, #fff3bf, #ffb703); color:#2f1b00;}
+  .badge.phishing { background: linear-gradient(90deg,#ffb7c3,#ff3b3b); color:#2b0000;}
+
+  .reasons { margin-top:12px; color: #f8f2f8; font-size:14px; line-height:1.45; }
+  .reasons ul { padding-left:18px; margin:6px 0; }
+  .highlight { background: #ffef7a; color:#2b002b; padding:2px 4px; border-radius:4px; }
+
+  /* dynamic glow on result card */
+  .glow-safe { box-shadow: 0 12px 40px rgba(46,204,113,0.12); border:1px solid rgba(46,204,113,0.12); }
+  .glow-phish { box-shadow: 0 12px 40px rgba(255,59,59,0.12); border:1px solid rgba(255,59,59,0.12); }
+
+  /* small responsive */
+  @media (max-width:980px){
+    .wrap{ grid-template-columns: 1fr; }
+    .panel{ order:-1; }
+  }
+
+  /* subtle animate-in for result areas */
+  .fade-in { animation: fadeIn .45s ease both; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <!-- LEFT: Analyzer Form -->
+    <section class="card" aria-labelledby="analyzerHeading">
+      <div class="brand">
+        <div class="logo">PD</div>
+        <div>
+          <h1 id="analyzerHeading">Phishing Detector</h1>
+          <p class="muted">Neon Analyzer — Paste email content or a URL and click analyze</p>
+        </div>
+      </div>
+
+      <form method="POST" id="analyzerForm" action="{{ url_for('analyzer') }}">
+        <div class="inputs">
+          <label class="muted">Email content (paste full message)</label>
+          <textarea id="email_text" name="email_text" placeholder="Subject: ...&#10;Body: ..." aria-label="Email content">{{ request.form.get('email_text','') }}</textarea>
+
+          <div class="row">
+            <div style="flex:1">
+              <label class="muted">Single URL (optional)</label>
+              <input type="text" id="url" name="url" placeholder="https://example.com or http://suspicious-site.xyz" value="{{ request.form.get('url','') }}" aria-label="URL to check">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="analyzeBtn" class="btn" type="submit">
+              Analyze
+              <span id="btnLoader" style="display:none" class="loader" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn secondary" onclick="clearAll()">Clear</button>
+            <div style="margin-left:auto; align-self:center;">
+              <div style="font-size:13px; text-align:right;">Logged in as<br><strong style="font-size:14px">{{ username }}</strong></div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div style="margin-top:14px; font-size:13px; color:#ffdff0;">
+        <em>{{ message }}</em>
+      </div>
+    </section>
+
+    <!-- RIGHT: Results Panel -->
+    <aside class="panel">
+      <!-- Email Result -->
+      <div id="emailResultCard" class="result-card fade-in" aria-live="polite">
+        <div class="result-label">
+          <div>
+            <div style="font-size:13px; color:#ffdff0">Email Analysis</div>
+            <div style="font-size:16px; font-weight:700">Verdict</div>
+          </div>
+          <!-- server side provides result_email.label and score -->
+          {% if result_email %}
+            <div id="emailBadge" class="badge {{ result_email.label|lower }}">
+              {{ result_email.label }} • {{ result_email.score }}%
+            </div>
+          {% else %}
+            <div id="emailBadge" class="badge">No result</div>
+          {% endif %}
+        </div>
+
+        <div class="reasons" id="emailReasons">
+          {% if result_email %}
+            {% if result_email.label == "Not provided" %}
+              <div class="muted">No email content provided.</div>
+            {% else %}
+              <div><strong>Reasons:</strong></div>
+              <ul>
+                {% for r in result_email.reasons %}
+                  <li>{{ r }}</li>
+                {% endfor %}
+              </ul>
+
+              <div style="margin-top:8px"><strong>Highlighted:</strong></div>
+              <div style="margin-top:8px; color:#111; background:rgba(255,255,255,0.06); padding:12px; border-radius:8px;">
+                {{ result_email.highlighted_text|safe }}
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="muted">No email analyzed yet. Paste an email and click Analyze.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- URL Result -->
+      <div id="urlResultCard" class="result-card fade-in" style="margin-top:14px;" aria-live="polite">
+        <div class="result-label">
+          <div>
+            <div style="font-size:13px; color:#ffdff0">URL Analysis</div>
+            <div style="font-size:16px; font-weight:700">Verdict</div>
+          </div>
+          {% if result_url %}
+            <div id="urlBadge" class="badge {{ result_url.label|lower }}">
+              {{ result_url.label }} • {{ result_url.score }}%
+            </div>
+          {% else %}
+            <div id="urlBadge" class="badge">No result</div>
+          {% endif %}
+        </div>
+
+        <div class="reasons" id="urlReasons">
+          {% if result_url %}
+            {% if result_url.label == "Not provided" %}
+              <div class="muted">No URL provided.</div>
+            {% else %}
+              <div><strong>Reasons:</strong></div>
+              <ul>
+                {% for r in result_url.reasons %}
+                  <li>{{ r }}</li>
+                {% endfor %}
+              </ul>
+
+              <div style="margin-top:10px;">
+                <div style="font-size:13px;color:#ffdff0">Host:</div>
+                <div style="word-break:break-all; margin-top:6px;">{{ result_url.host }}</div>
+
+                <div style="font-size:13px;color:#ffdff0; margin-top:8px">Link:</div>
+                <div style="margin-top:6px;"><a href="{{ result_url.url }}" target="_blank" rel="noopener" style="color:var(--neon); text-decoration:underline;">{{ result_url.url }}</a></div>
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="muted">No URL analyzed yet.</div>
+          {% endif %}
+        </div>
+      </div>
+    </aside>
+  </div>
+
+<script>
+  // clear inputs
+  function clearAll(){
+    document.getElementById('email_text').value='';
+    document.getElementById('url').value='';
+  }
+
+  // show loader when submitting
+  const form = document.getElementById('analyzerForm');
+  form.addEventListener('submit', function(e){
+    const btn = document.getElementById('analyzeBtn');
+    const loader = document.getElementById('btnLoader');
+    btn.disabled = true;
+    loader.style.display = 'inline-block';
+  });
+
+  // after page loads, apply colored glow to result cards based on server result
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      const emailBadge = document.getElementById('emailBadge');
+      const emailCard = document.getElementById('emailResultCard');
+      if(emailBadge){
+        const txt = emailBadge.textContent.toLowerCase();
+        if(txt.includes('phishing')){ emailCard.classList.add('glow-phish'); }
+        else if(txt.includes('suspicious')){ emailCard.style.border='1px solid rgba(255,183,0,0.12)'; }
+        else if(txt.includes('safe')){ emailCard.classList.add('glow-safe'); }
+      }
+
+      const urlBadge = document.getElementById('urlBadge');
+      const urlCard = document.getElementById('urlResultCard');
+      if(urlBadge){
+        const txt2 = urlBadge.textContent.toLowerCase();
+        if(txt2.includes('phishing')){ urlCard.classList.add('glow-phish'); }
+        else if(txt2.includes('suspicious')){ urlCard.style.border='1px solid rgba(255,183,0,0.12)'; }
+        else if(txt2.includes('safe')){ urlCard.classList.add('glow-safe'); }
+      }
+    } catch(e){
+      /* silent */
+    }
+  });
+</script>
+</body>
+</html>

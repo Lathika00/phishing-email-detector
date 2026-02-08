@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3f8;
+    margin: 0;
+}
+
+.topbar {
+    background: #304ffe;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.main {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    width: 45%;
+    border-radius: 10px;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #999;
+    margin-bottom: 12px;
+}
+
+.btn {
+    background: #304ffe;
+    color: #fff;
+    padding: 10px 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.btn.danger {
+    background: red;
+}
+
+.result.Safe { border-left: 6px solid green; padding-left: 10px; }
+.result.Suspicious { border-left: 6px solid orange; padding-left: 10px; }
+.result.Phishing { border-left: 6px solid red; padding-left: 10px; }

@@ -1,0 +1,163 @@
+/* ---------------- Global Styles ---------------- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+    background: linear-gradient(135deg, #0D47A1, #1976D2, #42A5F5);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* Gradient Animation */
+@keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------------- Headings ---------------- */
+h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: white;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+}
+
+/* ---------------- Inputs ---------------- */
+input[type="text"], input[type="email"], input[type="password"], textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+textarea::placeholder, input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+/* ---------------- Buttons ---------------- */
+button {
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Specific Buttons */
+button.analyze { background: #ff5722; color: white; }
+button.analyze:hover { background: #e64a19; }
+
+button.signup { background: #1976d2; color: white; }
+button.signup:hover { background: #0d47a1; }
+
+button.logout { background: #ff5252; color: white; }
+button.logout:hover { background: #ff0000; }
+
+/* ---------------- Dashboard Cards ---------------- */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 40px 50px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.2em;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.25);
+}
+
+/* ---------------- Result Boxes ---------------- */
+.result-box {
+    margin-top: 25px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+mark {
+    background: #ffff00;
+    padding: 0 3px;
+    border-radius: 3px;
+}
+
+/* ---------------- Links ---------------- */
+a {
+    color: #FFEB3B;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover { text-decoration: underline; }
+
+/* ---------------- Tables (History page if used) ---------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+th {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+    font-size: 0.85em;
+    color: rgba(255,255,255,0.8);
+    margin-top: 25px;
+}
+
+/* ---------------- Responsive ---------------- */
+@media screen and (max-width: 600px) {
+    .cards { flex-direction: column; gap: 20px; }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Model</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<main class="card">
+<h1 class="title">Upload a Pickle Model (phishing_model.pkl)</h1>
+<form action="/upload-model" method="post" enctype="multipart/form-data">
+<input type="file" name="model_file" accept=".pkl" required>
+<div class="actions">
+<button class="btn" type="submit">Upload</button>
+<a class="small" href="/">Back</a>
+</div>
+</form>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Firebase / secrets
+*.json
+keys/
+
+# Local data
+local_results.json
+local_users.json
